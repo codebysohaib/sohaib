@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Web & Native Android Developer Portfolio & Technical Blog by Muhammad Sohaib Asif.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0b0f19',
-    theme_color: '#0b0f19',
+    background_color: '#0f1024',
+    theme_color: '#0f1024',
     icons: [
       {
         src: '/logo.png',

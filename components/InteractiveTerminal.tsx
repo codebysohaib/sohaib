@@ -17,57 +17,65 @@ export default function InteractiveTerminal() {
   const activeOption = menuOptions[selectedIndex];
 
   return (
-    <div className="terminal cli-demo-terminal">
-      <div className="terminal-bar">
-        <div className="dot dot-red"></div>
-        <div className="dot dot-yellow"></div>
-        <div className="dot dot-green"></div>
-        <span className="terminal-title">CBS DevTools CLI — Interactive Demo</span>
+    <div className="cli-demo-terminal">
+      <div className="prose-codeblock-bar">
+        <div className="prose-codeblock-left">
+          <div className="mockup-dots" aria-hidden="true">
+            <span className="dot-red" />
+            <span className="dot-yellow" />
+            <span className="dot-green" />
+          </div>
+          <span className="prose-codeblock-file">CBS DevTools CLI — Interactive Demo</span>
+        </div>
+        <span className="prose-codeblock-lang">interactive</span>
       </div>
-      
-      <div className="terminal-body cli-demo-body">
+
+      <div className="cli-demo-body">
         <div className="cli-brand">
-          <span className="t-cyan">CBS DevTools</span> <span className="t-comment">v1.2.0</span>
+          <span className="cli-brand-accent">CBS DevTools</span>{' '}
+          <span className="cli-brand-ver">v1.2.0</span>
         </div>
         <div className="cli-sub">Select a utility category to test:</div>
 
         <div className="cli-grid-layout">
-          <div className="cli-menu">
+          <div className="cli-menu" role="tablist" aria-label="CLI categories">
             {menuOptions.map((opt, i) => {
               const isSelected = i === selectedIndex;
               return (
-                <div
+                <button
                   key={opt.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   className={`cli-item ${isSelected ? 'selected' : ''}`}
                   onClick={() => setSelectedIndex(i)}
                 >
-                  <span className="cli-pointer">{isSelected ? '❯' : ' '}</span>
-                  <span className="cli-icon">{opt.icon}</span>
-                  <span className={isSelected ? 't-cmd-active' : 't-menu-text'}>
+                  <span className="cli-pointer" aria-hidden="true">
+                    {isSelected ? '❯' : ' '}
+                  </span>
+                  <span className="cli-icon" aria-hidden="true">{opt.icon}</span>
+                  <span className={isSelected ? 'cli-label-active' : 'cli-label'}>
                     {opt.name}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>
 
-          <div className="cli-preview-box">
+          <div className="cli-preview-box" role="tabpanel">
             <div className="cli-preview-header">
-              <span className="t-comment">$ Command Execution</span>
+              <span>$ Command Execution</span>
             </div>
             <div className="cli-prompt-line">
-              <span className="t-prompt">$ </span>
-              <span className="t-cmd">{activeOption.cmd}</span>
+              <span className="cli-prompt-sigil">$ </span>
+              <span className="cli-prompt-cmd">{activeOption.cmd}</span>
             </div>
-            <pre className="cli-output-text">
-              {activeOption.output}
-            </pre>
+            <pre className="cli-output-text">{activeOption.output}</pre>
           </div>
         </div>
 
         <div className="cli-hint">
-          <i className="fas fa-mouse-pointer hint-icon"></i>
-          <span className="t-comment">Click any category above to simulate live CLI execution</span>
+          <span>Click any category above to simulate live CLI execution</span>
         </div>
       </div>
     </div>

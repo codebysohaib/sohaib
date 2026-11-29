@@ -6,19 +6,18 @@ interface FooterProps {
 
 export default function Footer({ hideAffiliation = false }: FooterProps = {}) {
   return (
-    <footer>
-      <p>© 2026 Sohaib — Built with care</p>
-      <div className="footer-links">
-        <Link href="/gradepoint-privacy-policy" className="footer-link">
-          GradePoint Privacy Policy
-        </Link>
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <p className="footer-copy">© 2026 Sohaib — Built with care</p>
+        <div className="footer-links">
+          <Link href="/gradepoint-privacy-policy" className="footer-link">
+            GradePoint Privacy Policy
+          </Link>
+        </div>
+        {!hideAffiliation && (
+          <p className="footer-dept">Department of CS &amp; IT, UON</p>
+        )}
       </div>
-      {!hideAffiliation && (
-        <p style={{ color: 'rgba(107,122,153,0.5)' }}>
-          Department Of CS &amp; IT. UON
-        </p>
-      )}
     </footer>
   );
 }
-

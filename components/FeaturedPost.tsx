@@ -1,30 +1,45 @@
-import Link from 'next/link';
 import { BlogPost } from '@/lib/blog';
+import SpotlightCard from './SpotlightCard';
+import PostCover from './PostCover';
+import TagChip from './TagChip';
+import PostMeta from './PostMeta';
+import Button from './Button';
 
 export default function FeaturedPost({ post }: { post: BlogPost }) {
   return (
-    <div className="featured-post-card reveal">
-      <div className={`featured-visual ${post.visualClass}`}>
-        <div className="project-mockup featured-mockup">
-          <i className={post.coverIcon}></i>
+    <SpotlightCard as="article" className="featured-post reveal">
+      <div className="featured-grid">
+        <div className="featured-cover">
+          <PostCover
+            slug={post.slug}
+            title={post.title}
+            category={post.category}
+            tags={post.tags}
+            coverImage={post.coverImage}
+            priority
+          />
+        </div>
+        <div className="featured-body">
+          <div className="featured-tags">
+            <TagChip accent="violet">{post.category}</TagChip>
+            {post.tags?.slice(0, 2).map((tag) => (
+              <TagChip key={tag}>{tag}</TagChip>
+            ))}
+          </div>
+          <h2 className="featured-title">{post.title}</h2>
+          <p className="featured-excerpt">{post.description}</p>
+          <div className="featured-bottom">
+            <PostMeta
+              date={post.date}
+              readTime={post.readTime}
+              updatedDate={post.updatedDate}
+            />
+            <Button href={`/blog/${post.slug}`} variant="ghost">
+              Read article
+            </Button>
+          </div>
         </div>
       </div>
-      <div className="featured-body">
-        <div className="featured-meta">
-          <span className="project-type">{post.category}</span>
-          <span className="post-dot">•</span>
-          <span className="post-date">{post.date}</span>
-          <span className="post-dot">•</span>
-          <span className="post-readtime">{post.readTime}</span>
-        </div>
-        <h2 className="featured-title">{post.title}</h2>
-        <p className="featured-desc">{post.description}</p>
-        <div className="featured-footer">
-          <Link href={`/blog/${post.slug}`} className="btn-primary">
-            Read Article
-          </Link>
-        </div>
-      </div>
-    </div>
+    </SpotlightCard>
   );
 }

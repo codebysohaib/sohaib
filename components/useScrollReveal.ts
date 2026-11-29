@@ -1,45 +1,35 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export function useScrollReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.history.scrollRestoration) {
-      window.history.scrollRestoration = 'manual';
-      window.scrollTo(0, 0);
+    const elements = document.querySelectorAll('.reveal');
+    if (elements.length === 0) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      elements.forEach((el) => el.classList.add('is-visible'));
+      return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const delay = entry.target.getAttribute('data-delay') || '0';
-            setTimeout(() => {
-              entry.target.classList.add('visible');
-            }, parseInt(delay, 10));
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    const elements = document.querySelectorAll(
-      '.reveal, .stat, .skill-card, .project-card, .contact-glow'
-    );
-    elements.forEach((el, i) => {
-      (el as HTMLElement).dataset.delay = String((i % 4) * 80);
-      observer.observe(el);
-    });
+    elements.forEach((el) => observer.observe(el));
 
-    document.querySelectorAll('.skill-card').forEach((card, i) => {
-      (card as HTMLElement).style.transitionDelay = `${i * 80}ms`;
-    });
-    document.querySelectorAll('.project-card').forEach((card, i) => {
-      (card as HTMLElement).style.transitionDelay = `${i * 100}ms`;
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [pathname]);
 }

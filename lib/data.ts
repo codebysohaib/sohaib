@@ -63,13 +63,13 @@ export const skillsData: SkillItem[] = [
 
 export const projectsData: ProjectItem[] = [
   {
-    url: 'https://uoncgpacalculator.vercel.app/',
+    url: 'https://play.google.com/store/apps/details?id=com.codebysohaib.gradepoint',
     visualClass: 'pv-1',
-    icon: 'fas fa-calculator',
-    type: 'Web Application',
+    icon: 'fab fa-android',
+    type: 'Android Application',
     name: 'CGPA Calculator',
-    desc: 'A precise web tool for university students to calculate Semester and Cumulative GPA. Engineered for performance and ease of use.',
-    tags: ['HTML/CSS', 'Tailwind', 'JavaScript'],
+    desc: 'A precise Android app for university students to calculate Semester and Cumulative GPA. Engineered for performance and ease of use.',
+    tags: ['Kotlin', 'Android', 'Material Design'],
   },
   {
     url: 'https://learnspace-cbs.vercel.app/',

@@ -3,12 +3,15 @@ export interface BlogPost {
   title: string;
   category: 'Projects' | 'Development' | 'Tutorials' | 'Tools';
   date: string;
+  updatedDate?: string;
   readTime: string;
   author: string;
   description: string;
   featured?: boolean;
   coverIcon: string;
   visualClass: string;
+  coverImage?: string;
+  tags?: string[];
 }
 
 export const blogCategories = [
@@ -34,5 +37,6 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     coverIcon: 'fas fa-terminal',
     visualClass: 'pv-6',
+    tags: ['CLI', 'Node.js', 'TypeScript'],
   },
 ];
